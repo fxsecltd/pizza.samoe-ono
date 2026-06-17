@@ -181,11 +181,11 @@ function redirectToFallback(lat,lon,latMicro,lonMicro){
     
   }else if(FALLBACK&&FALLBACK.type==='url'){
     // URL fallback - redirect to website
-    messageEl.textContent='No service found. Redirecting to website...';
+    messageEl.textContent='Сервисы не найдены. Переходим в каталог...';
     
     let seconds=3;
     const timer=document.getElementById('timer');
-    timer.textContent='Redirecting in '+seconds+'...';
+    timer.textContent='Перенаправление через '+seconds+' секунд...';
     timer.style.display='block';
     
     const interval=setInterval(()=>{
@@ -284,7 +284,7 @@ function checkLocation(){
       const zone=findZone(microCoords.x,microCoords.y);
       
       if(zone){
-        startRedirect(zone[4],'Found service nearby!');
+        startRedirect(zone[4],'Локация найдена!');
       }else{
         redirectToFallback(lat,lon,microCoords.y,microCoords.x);
       }
